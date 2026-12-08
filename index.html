@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediShare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MediShare</h1>
+    <p>Check medicine expiry and mark tablets for donation.</p>
+  </header>
+
+  <main>
+    <p id="summary"></p>
+    <div class="controls">
+      <input type="text" id="search" placeholder="Search medicine name">
+      <select id="filter">
+        <option value="all">All</option>
+        <option value="safe">Safe</option>
+        <option value="soon">Expiring soon</option>
+        <option value="expired">Expired</option>
+        <option value="donated">Marked for donation</option>
+      </select>
+    </div>
+    <div id="list"></div>
+    <p class="note">Sample data for a student project. Donate only sealed, unexpired medicine to an approved centre, after a pharmacist checks it.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
