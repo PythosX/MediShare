@@ -1,15 +1,22 @@
+:root { --teal: #0b7a75; --dark: #12343b; --coral: #ff7a59; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Verdana, sans-serif; background: #eef6f5; color: #17333a; }
-header { background: #0f6b6e; color: white; text-align: center; padding: 20px; }
-header h1 { margin: 0 0 6px; }
-main { max-width: 1000px; margin: auto; padding: 16px; }
-#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-.card { background: white; border-radius: 10px; padding: 14px; border-top: 6px solid #2e9e5b; }
-.card.soon { border-color: #e6a100; }
-.card.expired { border-color: #d64545; }
-.card img { width: 100%; height: 100px; }
-.card h3 { margin: 8px 0 4px; }
+body { margin: 0; font-family: "Trebuchet MS", Verdana, sans-serif; background: #f1f8f7; color: var(--dark); }
+header { background: linear-gradient(135deg, var(--dark), var(--teal)); color: white; text-align: center; padding: 48px 16px 72px; border-radius: 0 0 40px 40px; }
+header h1 { margin: 0; font-size: 44px; }
+header p { margin: 10px 0 0; font-size: 18px; }
+main { max-width: 1100px; margin: -36px auto 0; padding: 0 16px 30px; }
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; background: white; border-radius: 18px; padding: 14px; text-align: center; box-shadow: 0 8px 20px rgba(18, 52, 59, 0.12); transition: transform 0.2s; }
+.card:hover { transform: translateY(-6px); }
+.card img { width: 100%; border-radius: 12px; }
+.card h3 { margin: 12px 0 4px; }
 .card p { font-size: 14px; margin: 6px 0; }
-button { width: 100%; padding: 9px; border: 0; border-radius: 6px; background: #0f6b6e; color: white; cursor: pointer; }
-button:disabled { background: #9aa8a8; cursor: not-allowed; }
-.note { font-size: 13px; text-align: center; margin-top: 20px; }
+.card b { display: inline-block; padding: 4px 12px; border-radius: 20px; background: #dcf5e5; color: #176b38; }
+.card.soon b { background: #fff0c7; color: #7a5200; }
+.card.expired b { background: #fde0e0; color: #a12626; }
+button { width: 100%; margin-top: auto; padding: 11px; border: 0; border-radius: 25px; background: var(--coral); color: var(--dark); font: bold 15px inherit; font-family: inherit; cursor: pointer; }
+button:hover { filter: brightness(1.08); }
+button:disabled { background: #dfe6e6; color: #52636a; cursor: not-allowed; filter: none; }
+.note { font-size: 13px; text-align: center; margin-top: 28px; }
+header, #list { animation: appear 0.6s ease; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
