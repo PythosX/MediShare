@@ -3,20 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MediShare</title>
+  <title>MediShelf: Medicine Expiry and Donation Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>MediShare</h1>
-    <p>Check medicine expiry and mark tablets for donation.</p>
+  <header class="top">
+    <a class="brand" href="#"><span class="cross" aria-hidden="true"></span>MediShelf</a>
+    <nav>
+      <a href="#shelf">My shelf</a>
+      <a href="#donations">Donations</a>
+      <a href="#rules">Safety rules</a>
+      <a href="#sdg">SDG 3</a>
+    </nav>
   </header>
 
   <main>
-    <div id="list"></div>
-    <p class="note">Sample data for a student project. Donate only sealed, unexpired medicine to an approved centre, after a pharmacist checks it.</p>
+    <section class="hero">
+      <div>
+        <h1>Use medicines in time, or pass them on safely.</h1>
+        <p>Keep track of what is in your medicine box, see what expires soon, and list unused sealed packs for donation.</p>
+        <a class="btn" href="#shelf">Add a medicine</a>
+      </div>
+      <div class="summary" aria-live="polite">
+        <h2>Your shelf today</h2>
+        <div class="row good"><span>Safe to keep</span><strong id="countGood">0</strong></div>
+        <div class="row soon"><span>Expiring within 90 days</span><strong id="countSoon">0</strong></div>
+        <div class="row expired"><span>Expired</span><strong id="countExpired">0</strong></div>
+        <div class="row"><span>Listed for donation</span><strong id="countDonated">0</strong></div>
+      </div>
+    </section>
+
+    <section id="shelf">
+      <h2>My medicine shelf</h2>
+      <form id="addForm" class="form">
+        <label>Medicine name<input id="name" required maxlength="60" placeholder="Paracetamol 500 mg"></label>
+        <label>Quantity<input id="qty" type="number" min="1" value="10" required></label>
+        <label>Expiry month<input id="expiry" type="month" required></label>
+        <label>Pack condition
+          <select id="pack">
+            <option value="sealed">Sealed and unopened</option>
+            <option value="opened">Opened</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Add to shelf</button>
+      </form>
+
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
+        <select id="filter" aria-label="Filter by status">
+          <option value="all">All medicines</option>
+          <option value="good">Safe to keep</option>
+          <option value="soon">Expiring soon</option>
+          <option value="expired">Expired</option>
+        </select>
+      </div>
+      <p id="message" class="message" role="status"></p>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section id="donations">
+      <h2>Donation list</h2>
+      <p class="intro">Only sealed packs with more than 90 days left can be listed. Confirm with a pharmacy, clinic or NGO that they accept them before you visit.</p>
+      <label class="centre">Drop-off place you have chosen
+        <input id="centre" placeholder="Name of clinic or NGO" maxlength="80">
+      </label>
+      <ul id="donationList" class="list"></ul>
+    </section>
+
+    <section id="rules">
+      <h2>Safety rules</h2>
+      <div class="columns">
+        <div class="yes">
+          <h3>You may offer</h3>
+          <ul>
+            <li>Sealed, unopened packs</li>
+            <li>Packs with a readable name, batch number and expiry date</li>
+            <li>Medicines stored in a cool, dry place</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>Do not donate</h3>
+          <ul>
+            <li>Expired, opened or damaged medicines</li>
+            <li>Items that need refrigeration, such as insulin</li>
+            <li>Controlled drugs such as strong painkillers or sleeping pills</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Disposing of expired medicines</h3>
+          <p>Ask a pharmacy about take-back options or follow your local authority’s guidance. Do not give them to anyone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sdg">
+      <h2>Supporting SDG 3: Good health and well-being</h2>
+      <p>The United Nations’ third Sustainable Development Goal aims to ensure healthy lives and promote well-being for all. Target 3.8 includes access to safe, effective and affordable essential medicines.</p>
+      <p>MediShelf supports this by helping people avoid taking expired medicines, waste less, and offer usable packs to organisations that can check them.</p>
+    </section>
   </main>
 
+  <footer>MediShelf is a tracking tool, not medical advice. Ask a doctor or pharmacist about any medicine.</footer>
   <script src="script.js"></script>
 </body>
 </html>
