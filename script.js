@@ -10,6 +10,46 @@ function save() {
   try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
 }
 
+// 20 predefined sample medicines: [name, quantity, months until expiry, pack]
+// A negative number means the medicine has already expired.
+const SAMPLES = [
+  ["Paracetamol 500 mg", 20, 18, "sealed"],
+  ["Ibuprofen 400 mg", 10, 14, "sealed"],
+  ["Cetirizine 10 mg", 10, 2, "sealed"],
+  ["Amoxicillin 500 mg", 15, -3, "opened"],
+  ["Azithromycin 500 mg", 3, 11, "sealed"],
+  ["Metformin 500 mg", 30, 20, "sealed"],
+  ["Amlodipine 5 mg", 30, 16, "sealed"],
+  ["Atorvastatin 10 mg", 15, 9, "sealed"],
+  ["Losartan 50 mg", 14, 1, "opened"],
+  ["Pantoprazole 40 mg", 15, 7, "sealed"],
+  ["Omeprazole 20 mg", 10, -1, "sealed"],
+  ["ORS sachets", 6, 22, "sealed"],
+  ["Zinc 20 mg", 14, 12, "sealed"],
+  ["Vitamin C 500 mg", 20, 2, "opened"],
+  ["Vitamin D3 60000 IU", 4, 15, "sealed"],
+  ["Calcium with Vitamin D3", 15, 10, "sealed"],
+  ["Iron and folic acid", 30, 8, "sealed"],
+  ["Domperidone 10 mg", 10, -6, "opened"],
+  ["Cough syrup 100 ml", 1, 1, "opened"],
+  ["Antiseptic cream 20 g", 1, 13, "sealed"]
+];
+
+function monthFromNow(offset) {
+  const d = new Date();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + offset);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
+// Add the samples once only, keeping anything the user has already saved
+if (!data.seeded) {
+  data.medicines.push(...SAMPLES.map(([name, qty, months, pack], i) =>
+    ({ id: i + 1, name, qty, expiry: monthFromNow(months), pack, donate: false })));
+  data.seeded = true;
+  save();
+}
+
 // A medicine labelled with a month is treated as valid until that month ends
 function daysLeft(expiry) {
   const [year, month] = expiry.split("-").map(Number);
