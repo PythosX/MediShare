@@ -1,110 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MediShelf: Medicine Expiry and Donation Tracker</title>
-  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediShare - Medicine Donation Platform</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#"><span class="cross" aria-hidden="true"></span>MediShelf</a>
-    <nav>
-      <a href="#shelf">My shelf</a>
-      <a href="#donations">Donations</a>
-      <a href="#rules">Safety rules</a>
-      <a href="#sdg">SDG 3</a>
+
+    <header class="header">
+        <h1>MediShare</h1>
+        <p class="subtitle">Connecting Unused Medicines with People in Need</p>
+    </header>
+
+    <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#medicines">Available Medicines</a>
+        <a href="#donate">Donate</a>
     </nav>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div>
-        <h1>Use medicines in time, or pass them on safely.</h1>
-        <p>Keep track of what is in your medicine box, see what expires soon, and list unused sealed packs for donation.</p>
-        <a class="btn" href="#shelf">Add a medicine</a>
-      </div>
-      <div class="summary" aria-live="polite">
-        <h2>Your shelf today</h2>
-        <div class="row good"><span>Safe to keep</span><strong id="countGood">0</strong></div>
-        <div class="row soon"><span>Expiring within 90 days</span><strong id="countSoon">0</strong></div>
-        <div class="row expired"><span>Expired</span><strong id="countExpired">0</strong></div>
-        <div class="row"><span>Listed for donation</span><strong id="countDonated">0</strong></div>
-      </div>
+    <section id="about" class="box">
+        <h2>About MediShare</h2>
+        <p>MediShare is a community platform that reduces medicine waste by allowing donors to share unopened, unexpired medicines with verified clinics and patients in need.</p>
     </section>
 
-    <section id="shelf">
-      <h2>My medicine shelf</h2>
-      <form id="addForm" class="form">
-        <label>Medicine name<input id="name" required maxlength="60" placeholder="Paracetamol 500 mg"></label>
-        <label>Quantity<input id="qty" type="number" min="1" value="10" required></label>
-        <label>Expiry month<input id="expiry" type="month" required></label>
-        <label>Pack condition
-          <select id="pack">
-            <option value="sealed">Sealed and unopened</option>
-            <option value="opened">Opened</option>
-          </select>
-        </label>
-        <button class="btn" type="submit">Add to shelf</button>
-      </form>
+    <section id="medicines" class="box">
+        <h2>Available Medicines</h2>
 
-      <div class="tools">
-        <input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
-        <select id="filter" aria-label="Filter by status">
-          <option value="all">All medicines</option>
-          <option value="good">Safe to keep</option>
-          <option value="soon">Expiring soon</option>
-          <option value="expired">Expired</option>
-        </select>
-      </div>
-      <p id="message" class="message" role="status"></p>
-      <ul id="list" class="list"></ul>
-    </section>
-
-    <section id="donations">
-      <h2>Donation list</h2>
-      <p class="intro">Only sealed packs with more than 90 days left can be listed. Confirm with a pharmacy, clinic or NGO that they accept them before you visit.</p>
-      <label class="centre">Drop-off place you have chosen
-        <input id="centre" placeholder="Name of clinic or NGO" maxlength="80">
-      </label>
-      <ul id="donationList" class="list"></ul>
-    </section>
-
-    <section id="rules">
-      <h2>Safety rules</h2>
-      <div class="columns">
-        <div class="yes">
-          <h3>You may offer</h3>
-          <ul>
-            <li>Sealed, unopened packs</li>
-            <li>Packs with a readable name, batch number and expiry date</li>
-            <li>Medicines stored in a cool, dry place</li>
-          </ul>
+        <div class="card">
+            <h3>Paracetamol 500mg</h3>
+            <p><strong>Quantity:</strong> 2 Strips (20 Tablets)</p>
+            <p><strong>Expiry Date:</strong> December 2027</p>
+            <p><strong>Location:</strong> Mumbai</p>
+            <a href="#about" class="btn">Request Medicine</a>
         </div>
-        <div class="no">
-          <h3>Do not donate</h3>
-          <ul>
-            <li>Expired, opened or damaged medicines</li>
-            <li>Items that need refrigeration, such as insulin</li>
-            <li>Controlled drugs such as strong painkillers or sleeping pills</li>
-          </ul>
+
+        <div class="card">
+            <h3>Vitamin C Chewable</h3>
+            <p><strong>Quantity:</strong> 1 Bottle (30 Tablets)</p>
+            <p><strong>Expiry Date:</strong> August 2027</p>
+            <p><strong>Location:</strong> Pune</p>
+            <a href="#about" class="btn">Request Medicine</a>
         </div>
-        <div>
-          <h3>Disposing of expired medicines</h3>
-          <p>Ask a pharmacy about take-back options or follow your local authority’s guidance. Do not give them to anyone.</p>
+
+        <div class="card">
+            <h3>Amoxicillin 250mg</h3>
+            <p><strong>Quantity:</strong> 1 Strip (10 Capsules)</p>
+            <p><strong>Expiry Date:</strong> October 2027</p>
+            <p><strong>Location:</strong> Thane</p>
+            <a href="#about" class="btn">Request Medicine</a>
         </div>
-      </div>
     </section>
 
-    <section id="sdg">
-      <h2>Supporting SDG 3: Good health and well-being</h2>
-      <p>The United Nations’ third Sustainable Development Goal aims to ensure healthy lives and promote well-being for all. Target 3.8 includes access to safe, effective and affordable essential medicines.</p>
-      <p>MediShelf supports this by helping people avoid taking expired medicines, waste less, and offer usable packs to organisations that can check them.</p>
-    </section>
-  </main>
+    <section id="donate" class="box">
+        <h2>Donate Medicine</h2>
+        <form class="form">
+            <label>Donor Name</label>
+            <input type="text" placeholder="Enter your name" required>
 
-  <footer>MediShelf is a tracking tool, not medical advice. Ask a doctor or pharmacist about any medicine.</footer>
-  <script src="script.js"></script>
+            <label>Medicine Name</label>
+            <input type="text" placeholder="Enter medicine name" required>
+
+            <label>Expiry Date</label>
+            <input type="date" required>
+
+            <label>City</label>
+            <input type="text" placeholder="Enter your city" required>
+
+            <button type="submit" class="btn">Submit Donation</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>MediShare &copy; 2026 | Sharing Health, Saving Lives</p>
+        <p>Karan Ghorpade | Prasham Jain</p>
+    </footer>
+
 </body>
 </html>
